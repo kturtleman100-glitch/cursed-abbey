@@ -1,7 +1,7 @@
 // 오프라인 저장소 (서비스 워커)
 // 한 번 받은 게임 파일을 브라우저에 저장해 두어, 다음부터는 빠르게 열리고 인터넷이 없어도 실행된다.
-// 1795874824525 는 `npm run build` 때 빌드 시각으로 바뀐다 → 새 버전을 올리면 옛 저장분은 자동으로 지워진다.
-const CACHE = 'cursed-abbey-1795874824525';
+// 1796294249360 는 `npm run build` 때 빌드 시각으로 바뀐다 → 새 버전을 올리면 옛 저장분은 자동으로 지워진다.
+const CACHE = 'cursed-abbey-1796294249360';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -12,7 +12,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     (async () => {
-      for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+      for (const k of await caches.keys()) if (k.startsWith('cursed-abbey-') && k !== CACHE) await caches.delete(k); // 이 게임의 옛 캐시만
       await self.clients.claim();
     })(),
   );
